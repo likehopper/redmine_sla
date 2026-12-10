@@ -17,7 +17,7 @@
 -- along with this program. If not, see <https://www.gnu.org/licenses/>.
 -- Calculate the total elapsed business minutes for a specific issue and SLA type
 CREATE OR REPLACE FUNCTION sla_get_spent(
-  p_issue_id INTEGER,
+  p_issue_id BIGINT,
   p_sla_type_id INTEGER
 )
   RETURNS sla_cache_spents AS
