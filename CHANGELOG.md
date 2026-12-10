@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- PostgreSQL SLA functions and cache columns now accept `bigint` issue IDs,
+  avoiding errors on issue lists when Redmine uses a `bigint` primary key.
+  Migration 030 is required for existing installations.
+
 ## 3.7.0 - 2026-11-25
 
 ### Fixed

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 require File.expand_path('../../application_sla_units_test_case', __FILE__)
+require Rails.root.join('plugins/redmine_sla/db/migrate/202111112021030_use_bigint_issue_ids_in_postgresql')
 
 class SlaIssueQueryPreloadTest < ApplicationSlaUnitsTestCase
   def setup
@@ -59,6 +60,39 @@ class SlaIssueQueryPreloadTest < ApplicationSlaUnitsTestCase
     SlaCache.preload_for_issues([issue])
 
     assert_nil issue.get_sla_cache
+  end
+
+  test "PostgreSQL SLA functions accept bigint issue ids" do
+    skip "PostgreSQL only" unless RedmineSla::DbDialect.adapter == :postgresql
+
+    connection = ActiveRecord::Base.connection
+    connection.transaction(requires_new: true) do
+      UseBigintIssueIdsInPostgresql.new.migrate(:up)
+      issue = Issue.find(1)
+
+      SlaCache.preload_for_issues([issue])
+
+      assert issue.instance_variable_defined?(:@sla_cache)
+      assert_equal 'bigint', connection.select_value("SELECT format_type(atttypid, atttypmod) FROM pg_attribute WHERE attrelid = 'sla_caches'::regclass AND attname = 'issue_id'")
+      assert_equal 'bigint', connection.select_value("SELECT format_type(atttypid, atttypmod) FROM pg_attribute WHERE attrelid = 'sla_cache_spents'::regclass AND attname = 'issue_id'")
+      assert_not_nil connection.select_value("SELECT to_regprocedure('sla_get_level(bigint, boolean)')")
+      assert_not_nil connection.select_value("SELECT to_regprocedure('sla_get_spent(bigint, integer)')")
+      assert_nil connection.select_value("SELECT to_regprocedure('sla_get_level(integer, boolean)')")
+      assert_nil connection.select_value("SELECT sla_get_level(2147483648::bigint, false)")
+      raise ActiveRecord::Rollback
+    end
+  end
+
+  test "preloads an issue from a bigint PostgreSQL schema" do
+    skip "PostgreSQL only" unless RedmineSla::DbDialect.adapter == :postgresql
+    skip "requires bigint issues.id" unless Issue.columns_hash['id'].sql_type == 'bigint'
+
+    issue = SlaCache.where.not(sla_level_id: nil).first.issue
+
+    SlaCache.preload_for_issues([issue])
+
+    assert_equal issue.id, issue.get_sla_cache.issue_id
+    assert_equal issue.id, SlaCache.find_by_issue_id(issue.id).issue_id
   end
 
   test "issue queries without the SLA level column do not evaluate SLA caches" do

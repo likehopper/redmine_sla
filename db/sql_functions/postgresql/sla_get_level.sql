@@ -20,7 +20,7 @@
 
 CREATE OR REPLACE FUNCTION sla_get_level(
     -- Issue identifier from which all SLA-related attributes are derived
-    p_issue_id INTEGER,
+    p_issue_id BIGINT,
 
     -- Force recalculation even if a cache entry already exists
     p_refresh_force BOOLEAN DEFAULT FALSE   
