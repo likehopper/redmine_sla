@@ -1,14 +1,16 @@
 # Testing
 
-## Issue #111 bigint validation matrix (2026-12-10)
+## Version 3.7.1 validation matrix (issue #111, 2026-12-10)
 
-Source: `fix/issue-111-bigint`, based on `75e0e0f` with the uncommitted changes
-for issue #111 and the README cleanup. The final frozen source contained 880
+Source: `fix/issue-111-bigint`, based on `75e0e0f` with the changes
+for issue #111 and the README cleanup. The test snapshot contained 880
 files; its loaded-source SHA-256 was
 `374dbf357f64a5f7bcf40cd06cadf79e2998b16e484aa919f23dd5c0f5acb427`.
 This matrix report and the bigint-schema-only regression test below were added
 afterwards. The application code is unchanged; the nine-cell matrix was not
 rerun for that additional test, which skips on its original integer schemas.
+The subsequent 3.7.1 version and release-note edits were not part of this
+matrix; they do not change SLA behavior.
 The nine cells used isolated disposable databases and the 3.7.0 matrix harness
 (fresh migrations 001-030, fixture build, then core, standalone, Chromium system,
 and documentation suites with seed 0). The plugin was copied from the frozen

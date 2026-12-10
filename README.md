@@ -14,7 +14,7 @@
 
 ## Overview
 
-Current version: **3.7.0**. See the [changelog](CHANGELOG.md) for release details.
+Current version: **3.7.1**. See the [changelog](CHANGELOG.md) for release details.
 
 -   Website: https://github.com/likehopper/redmine_sla
 -   Code repository: git@github.com:likehopper/redmine_sla.git
