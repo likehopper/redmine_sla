@@ -199,7 +199,7 @@ module RedmineSla
           SELECT from_status_id, from_status_date, to_status_id, to_status_date
           FROM sla_view_roll_statuses
           WHERE issue_id = ?
-          ORDER BY from_status_date
+          ORDER BY from_status_date, to_status_date
         SQL
       ).to_a
     end

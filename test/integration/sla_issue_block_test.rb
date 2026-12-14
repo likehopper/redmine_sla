@@ -100,6 +100,20 @@ class SlaIssueBlockTest < ApplicationSlaIntegrationTestCase
     assert_select 'div.sla.attribute td', text: %r{/}
   end
 
+  test 'a zero term remains respected until time is spent' do
+    @issue.update_column(:status_id, IssueStatus.where(is_closed: false).first.id)
+    log_user('developer', 'developer')
+    Issue.any_instance.stubs(:get_sla_term).returns(0)
+
+    [0, 1].each do |spent|
+      Issue.any_instance.stubs(:get_sla_spent).returns(spent)
+      get "/issues/#{@issue.id}"
+      assert_response :success
+      assert_select 'div.sla.attribute td', text: /#{spent}m.*0m/
+      assert_select "div.sla.attribute .sla_display.#{spent.zero? ? 'warn' : 'fail'}"
+    end
+  end
+
   test 'a member without view permission does not receive the level name' do
     log_user('reporter', 'reporter')
 

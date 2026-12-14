@@ -211,7 +211,8 @@ BEGIN
                 v_history_closed_on AS issue_closed_on,
                 v_history_created_on AS journals_created_on,
                 COALESCE(FIRST_VALUE(CAST(journal_details.old_value AS SIGNED)) OVER w, issues.status_id) AS journal_detail_old_value,
-                COALESCE(FIRST_VALUE(CAST(journal_details.old_value AS SIGNED)) OVER w, issues.status_id) AS journal_detail_value
+                COALESCE(FIRST_VALUE(CAST(journal_details.old_value AS SIGNED)) OVER w, issues.status_id) AS journal_detail_value,
+                0 AS journal_seq
             FROM issues
             INNER JOIN issue_statuses ON ( issue_statuses.id = issues.status_id )
             LEFT JOIN journals ON ( issues.id = journals.journalized_id )
@@ -224,7 +225,8 @@ BEGIN
                 v_history_closed_on AS issue_closed_on,
                 sla_get_date(journals.created_on) AS journals_created_on,
                 CAST(journal_details.old_value AS SIGNED) AS journal_detail_old_value,
-                CAST(journal_details.value AS SIGNED) AS journal_detail_value
+                CAST(journal_details.value AS SIGNED) AS journal_detail_value,
+                journal_details.id AS journal_seq
             FROM issues
             INNER JOIN issue_statuses ON ( issue_statuses.id = issues.status_id )
             INNER JOIN journals ON ( issues.id = journals.journalized_id )
@@ -244,7 +246,7 @@ BEGIN
                 journal_detail_value AS to_status_id,
                 journals_created_on AS to_status_date
             FROM issue_journal_statuses
-            WINDOW w2 AS ( PARTITION BY issue_id ORDER BY journals_created_on ASC )
+            WINDOW w2 AS ( PARTITION BY issue_id ORDER BY journals_created_on ASC, journal_seq ASC )
         ) UNION (
             SELECT
                 issue_id,
@@ -253,7 +255,7 @@ BEGIN
                 FIRST_VALUE(journal_detail_value) OVER w3 AS to_status_id,
                 COALESCE(issue_closed_on, sla_get_date(NOW())) AS to_status_date
             FROM issue_journal_statuses
-            WINDOW w3 AS ( PARTITION BY issue_id ORDER BY journals_created_on DESC )
+            WINDOW w3 AS ( PARTITION BY issue_id ORDER BY journals_created_on DESC, journal_seq DESC )
         )
     ),
     seq AS (

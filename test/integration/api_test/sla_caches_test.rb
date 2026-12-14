@@ -25,11 +25,11 @@ class Redmine::ApiTest::SlaCachesTest < ApplicationSlaApiTestCase
   include ActiveJob::TestHelper
   include SlaCachesHelperTest
 
-  issues_in_tma = 12 # project-sla-tests-tma
+  issues_in_tma = 14 # project-sla-tests-tma
   issues_in_std = 41 # project-sla-tests-std
-  issues_for_dev = 23
-  # Default status filter: only open issues, i.e. "Bug reopened and still open"
-  open_issues_in_tma = 1
+  issues_for_dev = 25
+  # Default status filter: only open issues, i.e. the two reopened bugs still open
+  open_issues_in_tma = 2
   issues_for_sys = 49
 
   # Sla#index in XML then JSON
