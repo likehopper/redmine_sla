@@ -36,7 +36,7 @@ CREATE OR REPLACE VIEW sla_view_roll_statuses AS
   FROM sla_view_journal_statuses
   WINDOW window_status AS (
     PARTITION BY issue_id
-    ORDER BY journals_created_on ASC
+    ORDER BY journals_created_on ASC, journal_seq ASC
   )
 ) UNION (
   -- Ensure we also have the "last" status interval:
@@ -54,6 +54,6 @@ CREATE OR REPLACE VIEW sla_view_roll_statuses AS
   FROM sla_view_journal_statuses
   WINDOW window_status AS (
     PARTITION BY issue_id
-    ORDER BY journals_created_on DESC
+    ORDER BY journals_created_on DESC, journal_seq DESC
   )
 );

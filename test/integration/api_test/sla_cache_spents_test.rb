@@ -25,7 +25,7 @@ class Redmine::ApiTest::SlaCacheSpentsTest < ApplicationSlaApiTestCase
   include ActiveJob::TestHelper
   include SlaCachesHelperTest
 
-  item_project_sla_tests_tma = 21
+  item_project_sla_tests_tma = 25
   item_project_sla_tests_std = 82
   item_project_sla_tests_spe1 = 16
   item_project_sla_tests_tma_cf	= 19
@@ -34,8 +34,8 @@ class Redmine::ApiTest::SlaCacheSpentsTest < ApplicationSlaApiTestCase
   
   item_for_dev = item_project_sla_tests_tma + item_project_sla_tests_tma_cf
   item_for_sys = item_project_sla_tests_std + item_project_sla_tests_spe1
-  # Default status filter: only open issues, i.e. "Bug reopened and still open"
-  item_open_in_tma = 2
+  # Default status filter: only open issues, i.e. the two reopened bugs still open, GTI and GTR each
+  item_open_in_tma = 4
 
   # Sla#index in XML then JSON
 

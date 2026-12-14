@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- SLA spent time is now correct when two status changes of an issue, or its
+  creation and a status change, fall in the same minute (#110). They are
+  ordered as recorded in the journals: the earlier status lasts 0 minutes and
+  the later one stays current. Previously the database could pick either
+  order, so a status that pauses the SLA could be counted, or a counted
+  status could keep running after the issue was put on hold.
+
+### Upgrade
+
+- Migration 031 is required. It deletes the stored spent time of issues with
+  two status events in the same minute; it is recalculated on demand.
+
 ## 3.7.1 - 2026-12-10
 
 ### Fixed
