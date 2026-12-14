@@ -5,8 +5,9 @@ class OrderTiedSlaStatusEvents < ActiveRecord::Migration[5.2]
   def up
     # Recreate both views together: the roll view depends on the journal view,
     # which gains a journal_seq column for ordering events of the same minute.
-    execute 'DROP VIEW sla_view_roll_statuses'
-    execute 'DROP VIEW sla_view_journal_statuses'
+    # MySQL and MariaDB commit DDL implicitly, so a retry may find either view missing.
+    execute 'DROP VIEW IF EXISTS sla_view_roll_statuses'
+    execute 'DROP VIEW IF EXISTS sla_view_journal_statuses'
     execute RedmineSla::DbDialect.view_sql('sla_view_journal_statuses')
     execute RedmineSla::DbDialect.view_sql('sla_view_roll_statuses')
 

@@ -40,6 +40,8 @@ class SlaStatusHistoryTest < ApplicationSlaUnitsTestCase
     tied.get_sla_spent(1)
     untied.get_sla_spent(1)
 
+    # Simulate an interrupted migration that already dropped the dependent view.
+    ActiveRecord::Base.connection.execute('DROP VIEW sla_view_roll_statuses')
     OrderTiedSlaStatusEvents.new.migrate(:up)
 
     assert_not SlaCacheSpent.where(issue_id: tied.id).exists?

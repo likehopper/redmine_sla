@@ -12,6 +12,8 @@
   status could keep running after the issue was put on hold.
 - Display issue SLA progress when the configured term is zero, without dividing
   by zero. It is respected until time is spent.
+- Mark an exceeded SLA as failed even when the displayed percentage would
+  round down to 100%.
 
 ### Documentation
 
@@ -19,9 +21,10 @@
 
 ### Upgrade
 
-- Back up the database, update the plugin files, run
+- Put Redmine in maintenance mode so it stops serving requests during the
+  upgrade. Back up the database, update the plugin files, then run
   `bundle exec rake redmine:plugins:migrate NAME=redmine_sla RAILS_ENV=production`,
-  then restart Redmine.
+  and restart Redmine and resume traffic after the migration succeeds.
 - Migration 031 is required. It deletes the stored spent time of issues with
   two status events in the same minute; it is recalculated on demand. Other
   SLA cache rows are preserved.
