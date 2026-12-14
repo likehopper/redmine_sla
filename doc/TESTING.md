@@ -1,13 +1,43 @@
 # Testing
 
-## Unreleased: status events in the same minute (issue #110)
+## Version 3.7.2 validation (issue #110, 2026-12-11 to 2026-12-14)
 
 Source: `fix/issue-110-status-order`, based on `b5ebfcc` (3.7.1) with the
-uncommitted changes for issue #110 (migration 031, journal order in the views
-and in `sla_get_spent`, explanation order, fixtures and tests). The test
-snapshot contained 881 files; its loaded-source SHA-256 was
-`31c82e9a538e336ca150d0c6dae7906f7bef53be234b017b93ab6fb94490d033`. Only this
-report was added afterwards.
+changes for issue #110 (migration 031, journal order in the views and in
+`sla_get_spent`, explanation order, fixtures and tests), committed afterwards
+as `64bc1a4`. The test snapshot contained 881 files; its loaded-source SHA-256
+was `31c82e9a538e336ca150d0c6dae7906f7bef53be234b017b93ab6fb94490d033`. Only
+this report was added to that commit afterwards.
+
+The nine-cell matrix and the upgrade test below cover that commit only. The
+other 3.7.2 changes were not part of them:
+
+- The zero-term fix of the issue SLA block was validated separately on Redmine
+  7.0.1/PostgreSQL 17.12: `SlaIssueBlockTest` passed (12 tests, 107
+  assertions), and its new test failed with an error 500 on the previous view.
+- On the merged branch (`a4c0c02`), `SlaIssueBlockTest` and
+  `SlaStatusHistoryTest` passed together on Redmine 7.0.1/PostgreSQL 17.12
+  (18 tests, 123 assertions).
+- The README credits and the version and release-note edits do not change SLA
+  behavior.
+
+### Issue SLA block on the release source (2026-12-14)
+
+`SlaIssueBlockTest`, which includes the zero-term test, ran on the nine cells
+with the `release/3.7.2` source at `60d50c0` (881 files, loaded-source SHA-256
+`bf6c04bd7c98ca23dd351bedb3224af2bce59f25d9db8d303ed40c265ad95f26`). Each cell
+used fresh migrations 001-031 and the fixture build on a disposable database,
+then ran the test with seed 0. MySQL and MariaDB kept the strict SQL modes of
+the matrix below.
+
+| Redmine | Ruby | Rails | PostgreSQL 17.12 | MariaDB 10.11.19 | MySQL 8.0.46 |
+| --- | --- | --- | --- | --- | --- |
+| 5.1.12 | 3.2.11 | 6.1.7.10 | 12 / 99 | 12 / 99 | 12 / 99 |
+| 6.1.4 | 3.4.11 | 7.2.3.2 | 12 / 99 | 12 / 99 | 12 / 99 |
+| 7.0.1 | 4.0.7 | 8.1.3.1 | 12 / 107 | 12 / 107 | 12 / 107 |
+
+Cells record tests / assertions, with zero failures, errors or skips. The rest
+of the suites were not rerun on the release source.
 
 ### Regression test against the previous SQL
 

@@ -114,6 +114,20 @@ class SlaIssueBlockTest < ApplicationSlaIntegrationTestCase
     end
   end
 
+  test 'a closed issue fails its SLA as soon as spent time exceeds the term' do
+    @issue.update_column(:status_id, IssueStatus.find_by!(is_closed: true).id)
+    log_user('developer', 'developer')
+    Issue.any_instance.stubs(:get_sla_term).returns(240)
+
+    { 240 => 'doneok', 241 => 'doneko' }.each do |spent, indicator|
+      Issue.any_instance.stubs(:get_sla_spent).returns(spent)
+      get "/issues/#{@issue.id}"
+      assert_response :success
+      assert_select "div.sla.attribute .sla_display.#{indicator}",
+                    text: spent == 240 ? '100%' : '>100%'
+    end
+  end
+
   test 'a member without view permission does not receive the level name' do
     log_user('reporter', 'reporter')
 

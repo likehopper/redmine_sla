@@ -71,7 +71,13 @@ if User.current.allowed_to?(:view_sla, @project, :global => true) &&
         sla_spent_txt = sla_duration(sla_spent)
         sla_term_txt = sla_duration(sla_term)
 
-        sla_percent = sla_term.zero? ? (sla_spent.zero? ? 100 : 101) : (sla_spent * 100 / sla_term).round
+        sla_percent = if sla_spent > sla_term
+                        101
+                      elsif sla_term.zero?
+                        100
+                      else
+                        sla_spent * 100 / sla_term
+                      end
   -%>
         <li class="flex-item">
           <table>
