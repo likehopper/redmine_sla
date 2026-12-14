@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.7.2 - 2026-12-14
 
 ### Fixed
 
@@ -13,10 +13,18 @@
 - Display issue SLA progress when the configured term is zero, without dividing
   by zero. It is respected until time is spent.
 
+### Documentation
+
+- The README credits the people who reported issues.
+
 ### Upgrade
 
+- Back up the database, update the plugin files, run
+  `bundle exec rake redmine:plugins:migrate NAME=redmine_sla RAILS_ENV=production`,
+  then restart Redmine.
 - Migration 031 is required. It deletes the stored spent time of issues with
-  two status events in the same minute; it is recalculated on demand.
+  two status events in the same minute; it is recalculated on demand. Other
+  SLA cache rows are preserved.
 
 ## 3.7.1 - 2026-12-10
 

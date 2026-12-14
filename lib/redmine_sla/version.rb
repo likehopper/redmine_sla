@@ -26,5 +26,5 @@
 module RedmineSla
   # Current plugin version.
   # This is the value displayed in Redmine's plugin administration screen.
-  Version = '3.7.1'.freeze
+  Version = '3.7.2'.freeze
 end
