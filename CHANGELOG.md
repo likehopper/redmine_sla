@@ -10,6 +10,8 @@
   the later one stays current. Previously the database could pick either
   order, so a status that pauses the SLA could be counted, or a counted
   status could keep running after the issue was put on hold.
+- Display issue SLA progress when the configured term is zero, without dividing
+  by zero. It is respected until time is spent.
 
 ### Upgrade
 
