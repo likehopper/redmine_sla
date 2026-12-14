@@ -362,3 +362,40 @@ Thanks to everyone who contributed to the plugin:
   ([#29](https://github.com/likehopper/redmine_sla/pull/29)).
 - [joaoperfig](https://github.com/joaoperfig): Tabler icon set
   ([#89](https://github.com/likehopper/redmine_sla/pull/89)).
+- [nezoplus](https://github.com/nezoplus): reported the PostgreSQL bigint
+  compatibility issue and the spent time of status changes in the same minute
+  ([#111](https://github.com/likehopper/redmine_sla/issues/111), [#110](https://github.com/likehopper/redmine_sla/issues/110)).
+- [Aldmors](https://github.com/Aldmors): reported the startup regression in 3.6.0
+  ([#102](https://github.com/likehopper/redmine_sla/issues/102)).
+- [mistermano](https://github.com/mistermano): detailed reports on SQL, startup,
+  and logging problems ([#27](https://github.com/likehopper/redmine_sla/issues/27),
+  [#28](https://github.com/likehopper/redmine_sla/issues/28),
+  [#31](https://github.com/likehopper/redmine_sla/issues/31),
+  [#32](https://github.com/likehopper/redmine_sla/issues/32)).
+- [wojciech-zurek](https://github.com/wojciech-zurek): reported and tested
+  Redmine 6 compatibility ([#23](https://github.com/likehopper/redmine_sla/issues/23)).
+- [taskula](https://github.com/taskula): spotted outdated SLA Term documentation
+  ([#20](https://github.com/likehopper/redmine_sla/issues/20)).
+- [maciejbtc](https://github.com/maciejbtc) and
+  [rajeevsonkhia](https://github.com/rajeevsonkhia): requested MySQL/MariaDB
+  support ([#2](https://github.com/likehopper/redmine_sla/issues/2),
+  [#18](https://github.com/likehopper/redmine_sla/issues/18)).
+- [SerhiiZahuba](https://github.com/SerhiiZahuba): reported a cache-page error
+  ([#17](https://github.com/likehopper/redmine_sla/issues/17)).
+- [arjenvri](https://github.com/arjenvri): asked for an SLA chosen per issue
+  ([#26](https://github.com/likehopper/redmine_sla/issues/26)).
+- [vcrits](https://github.com/vcrits): reported stale SLA data after a tracker
+  change and proposed a fix ([#15](https://github.com/likehopper/redmine_sla/issues/15)).
+- [opino](https://github.com/opino): reported the `sla_get_date` error on a
+  database migrated to PostgreSQL ([#11](https://github.com/likehopper/redmine_sla/issues/11)).
+- [gu1llohm](https://github.com/gu1llohm) and
+  [dynovativetech](https://github.com/dynovativetech): reported the MySQL
+  migration error ([#16](https://github.com/likehopper/redmine_sla/issues/16), [#3](https://github.com/likehopper/redmine_sla/issues/3)).
+- [genzo76](https://github.com/genzo76): reported an installation migration
+  error ([#9](https://github.com/likehopper/redmine_sla/issues/9)).
+- [vinodrenu](https://github.com/vinodrenu) and
+  [trogloraspa](https://github.com/trogloraspa): feedback that led to configuration
+  examples ([#7](https://github.com/likehopper/redmine_sla/issues/7),
+  [#6](https://github.com/likehopper/redmine_sla/issues/6), [#5](https://github.com/likehopper/redmine_sla/issues/5)).
+- [vucsetadavid](https://github.com/vucsetadavid): reported installation errors
+  and confirmed the model-loading fix ([#1](https://github.com/likehopper/redmine_sla/issues/1), [#4](https://github.com/likehopper/redmine_sla/issues/4)).
