@@ -19,7 +19,25 @@ other 3.7.2 changes were not part of them:
   `SlaStatusHistoryTest` passed together on Redmine 7.0.1/PostgreSQL 17.12
   (18 tests, 123 assertions).
 - The README credits and the version and release-note edits do not change SLA
-  behavior and were not tested.
+  behavior.
+
+### Issue SLA block on the release source (2026-12-14)
+
+`SlaIssueBlockTest`, which includes the zero-term test, ran on the nine cells
+with the `release/3.7.2` source at `60d50c0` (881 files, loaded-source SHA-256
+`bf6c04bd7c98ca23dd351bedb3224af2bce59f25d9db8d303ed40c265ad95f26`). Each cell
+used fresh migrations 001-031 and the fixture build on a disposable database,
+then ran the test with seed 0. MySQL and MariaDB kept the strict SQL modes of
+the matrix below.
+
+| Redmine | Ruby | Rails | PostgreSQL 17.12 | MariaDB 10.11.19 | MySQL 8.0.46 |
+| --- | --- | --- | --- | --- | --- |
+| 5.1.12 | 3.2.11 | 6.1.7.10 | 12 / 99 | 12 / 99 | 12 / 99 |
+| 6.1.4 | 3.4.11 | 7.2.3.2 | 12 / 99 | 12 / 99 | 12 / 99 |
+| 7.0.1 | 4.0.7 | 8.1.3.1 | 12 / 107 | 12 / 107 | 12 / 107 |
+
+Cells record tests / assertions, with zero failures, errors or skips. The rest
+of the suites were not rerun on the release source.
 
 ### Regression test against the previous SQL
 
