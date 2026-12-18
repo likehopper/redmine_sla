@@ -35,13 +35,13 @@ module RedmineSla
 
       def self.included(base)
         base.prepend(RedmineSla::Patches::ColumnHeadersPatch)
-        base.send(:include, InstanceMethods)
+        # prepend (not alias_method): other plugins such as Additionals also
+        # prepend column_value, and alias_method over a prepended method breaks
+        # the super chain ("super: no superclass method 'column_value'").
+        base.prepend(ColumnValuePatch)
         base.send(:include, RedmineSla::Helpers::SlaRenderingHelper)
         
         base.class_eval do
-
-          alias_method :column_value_without_custom_sla_priority_id, :column_value
-          alias_method :column_value, :column_value_with_custom_sla_priority_id
 
           # Redirect helpers used from various SLA controllers/queries
 
@@ -105,7 +105,7 @@ module RedmineSla
         end
       end
 
-      module InstanceMethods
+      module ColumnValuePatch
 
         # Extended column_value to support SLA-specific columns.
         #
@@ -114,7 +114,7 @@ module RedmineSla
         #   - get_sla_respect_* methods → display an SLA respect icon
         #
         # For all other columns, fall back to the original implementation.
-        def column_value_with_custom_sla_priority_id(column, item, value, options = {})
+        def column_value(column, item, value)
 
           content =
             if (item.is_a?(Issue) || item.is_a?(TimeEntry) || item.is_a?(SlaCache))
@@ -138,7 +138,7 @@ module RedmineSla
             end
 
           # If content wasn't handled by SLA logic, call the original method.
-          content.nil? ? column_value_without_custom_sla_priority_id(column, item, value) : content
+          content.nil? ? super : content
         end
 
       end
