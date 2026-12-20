@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.7.3 - 2026-12-20
+
+### Fixed
+
+- Issue lists and issue pages no longer fail when Additionals or another plugin
+  prepends `QueriesHelper#column_value` before Redmine SLA (#115, #116). SLA now
+  delegates non-SLA columns through the normal `super` chain.
+
+### Upgrade
+
+- Replace the plugin files and restart Redmine. No new SLA database migration is
+  required after 3.7.2.
+
 ## 3.7.2 - 2026-12-14
 
 ### Fixed
