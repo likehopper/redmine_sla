@@ -14,7 +14,7 @@
 
 ## Overview
 
-Current version: **3.7.2**. See the [changelog](CHANGELOG.md) for release details.
+Current version: **3.7.3**. See the [changelog](CHANGELOG.md) for release details.
 
 -   Website: https://github.com/likehopper/redmine_sla
 -   Code repository: git@github.com:likehopper/redmine_sla.git
@@ -354,6 +354,9 @@ the same set Redmine core uses. The plugin's own are in `assets/images/icon_sets
 
 Thanks to everyone who contributed to the plugin:
 
+- [pythonbrad](https://github.com/pythonbrad) (Brady Fomegne): fixed the
+  QueriesHelper conflict with Additionals and other plugins that use `prepend`
+  ([#116](https://github.com/likehopper/redmine_sla/pull/116)).
 - [rammuralidhar](https://github.com/rammuralidhar): grouping by related issues
   and SLA level display in time entries ([#10](https://github.com/likehopper/redmine_sla/pull/10)).
 - [tlaguz](https://github.com/tlaguz): Rails 7.1 and Zeitwerk compatibility

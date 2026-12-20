@@ -1,5 +1,28 @@
 # Testing
 
+## Version 3.7.3 validation (issue #115, 2026-12-18 to 2026-12-20)
+
+The behavior-changing source from merged PRs #116 and #117 passed the full
+plugin suites on Redmine 5.1.12 / Ruby 3.2.11 / Rails 6.1.7.10, Redmine 6.1.4 /
+Ruby 3.4.11 / Rails 7.2.3.2, and Redmine 7.0.1 / Ruby 4.0.7 / Rails 8.1.3.1,
+each with a fresh PostgreSQL 17.12 test database. Core, standalone, system and
+documentation suites ran in each cell: respectively 1,541 tests and 16,643,
+16,619 and 17,282 assertions, with zero failures or errors and one existing
+bigint-schema skip per cell. The new two-order helper regression test first
+failed on 3.7.2 with the reported `column_value` error and then passed on the
+fix. These runs precede the version/changelog/credit-only 3.7.3 edits.
+
+On Redmine 7.0.4 / Ruby 4.0.10 / Rails 8.1.4.1 / PostgreSQL 17.12, with the
+actual Additionals `4.8.0-main` source at `2834832b`, the core issue-list and
+issue-page functional tests passed (3 tests, 64 assertions) with the 3.7.3
+release candidate. The version consistency suite passed after fixture setup
+(6 tests, 13 assertions), and the standalone cooperation test passed (2 tests,
+10 assertions). With 3.7.2 in the same environment, the issue-column helper
+failed in the Additionals/SLA call chain; with the fix, Redmine's subject,
+Additionals' category and SLA respect-icon rendering all succeeded. No
+MariaDB/MySQL cells, published Additionals 4.8.0 archive, or production
+deployment were tested for this release.
+
 ## Version 3.7.2 validation (issue #110, 2026-12-11 to 2026-12-14)
 
 Source: `fix/issue-110-status-order`, based on `b5ebfcc` (3.7.1) with the
